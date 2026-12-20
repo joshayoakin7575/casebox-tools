@@ -1,0 +1,14 @@
+import express from "express";
+import { z } from "zod";
+import { neon } from "@neondatabase/serverless";
+import { config } from "./config";
+const app = express(); app.use(express.json({ limit: "25mb" }));
+const secret = config.secret;
+const sql = config.databaseUrl ? neon(config.databaseUrl) : null;
+app.use((req, res, next) => { if (req.path === "/health") return next(); if (!secret || req.header("x-casebox-secret") !== secret) return res.status(401).json({ error: "Unauthorized" }); next(); });
+app.get("/health", (_req, res) => res.json({ ok: true, service: "casebox-tools-backend" }));
+app.get("/api/tariffs", (_req, res) => res.json({ tariffs: { qr_generator: 15, gif_creator: 30, video_generator: 15, text_to_speech: 4, note_maker: 4 } }));
+app.get("/api/tariffs/all", async (_req, res) => { if (!sql) return res.status(503).json({ error: "Database is not configured" }); return res.json({ tariffs: await sql`select tool_key, credits from tool_tariffs where active = true order by tool_key` }); });
+const reward = z.object({ user_id: z.string().uuid(), purchase_reference: z.string().min(1), purchase_amount: z.number().nonnegative(), commission_amount: z.number().nonnegative().nullable().optional(), reward_credits: z.number().int().positive() });
+app.post("/api/electricity/reward", async (req, res) => { const parsed = reward.safeParse(req.body); if (!parsed.success) return res.status(400).json({ error: "Invalid reward payload" }); if (!sql) return res.status(503).json({ error: "Database is not configured" }); const r = parsed.data; const result = await sql`select * from apply_electricity_reward(${r.user_id}, ${r.purchase_reference}, ${r.purchase_amount}, ${r.commission_amount ?? null}, ${r.reward_credits})`; return res.json({ reward: result[0] }); });
+app.listen(config.port, () => console.log(`CaseBox backend listening on ${config.port}`));
