@@ -1,6 +1,8 @@
 services:
   backend:
-    build: ./services/backend
+    build:
+      context: .
+      dockerfile: services/backend/Dockerfile
     restart: unless-stopped
     env_file: .env
     ports: ["127.0.0.1:8080:8080"]
