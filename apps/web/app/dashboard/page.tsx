@@ -1,0 +1,3 @@
+import { auth } from "@clerk/nextjs/server";
+import { redirect } from "next/navigation";
+export default async function Dashboard() { const { userId } = await auth(); if (!userId) redirect("/"); return <main><section className="hero"><p>CASEBOX UTILITY TOOLS</p><h1>Your dashboard</h1><p>Wallet, subscriptions, processing history, and account tools will appear here.</p></section><div className="grid"><article className="card"><h2>Credit balance</h2><p>Wallet integration is being connected to Neon.</p></article><article className="card"><h2>Processing history</h2><p>Your completed and active tool jobs will appear here.</p></article><article className="card"><h2>Subscription</h2><p>Manage your plan and renewal information.</p></article></div></main>; }
