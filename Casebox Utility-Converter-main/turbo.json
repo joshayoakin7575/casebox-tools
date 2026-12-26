@@ -1,0 +1,42 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "tui",
+  "globalEnv": [
+    "NODE_ENV",
+    "NEXT_PUBLIC_SUPABASE_URL",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "RESOURCE_TOKEN_SUBJECT_SECRET",
+    "FLW_SECRET_KEY",
+    "FLW_SECRET_HASH",
+    "FLW_PAYMENT_AMOUNT",
+    "FLW_PAYMENT_CURRENCY",
+    "FLW_PAYMENT_TITLE",
+    "CONVERTER_USAGE_LIMIT",
+    "CONVERTER_IP_USAGE_LIMIT",
+    "CONVERTER_USAGE_WINDOW_SECONDS",
+    "CONVERTER_USAGE_BYTES_LIMIT",
+    "CONVERTER_IP_USAGE_BYTES_LIMIT",
+    "CONVERTER_USAGE_BYTES_WINDOW_SECONDS",
+    "AI_NOTEMAKER_USAGE_LIMIT",
+    "AI_NOTEMAKER_IP_USAGE_LIMIT",
+    "AI_NOTEMAKER_USAGE_WINDOW_SECONDS"
+  ],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": [".next/**", "!.next/cache/**"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "check-types": {
+      "dependsOn": ["^check-types"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

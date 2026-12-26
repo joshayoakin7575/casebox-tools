@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --brand-50: #eef1ff;
+  --brand-400: #6b7cff;
+  --brand-500: #0000ff;
+  --brand-600: #0000e6;
+  --brand-700: #0000cc;
+  --brand-950: #00004a;
+  --brand-on: #ffffff;
+  --brand-on-active: #ffffff;
+  --brand-ring: rgba(0, 0, 255, 0.35);
+}
+
+:root.dark {
+  --background: #0b1a36;
+  --foreground: #e7edf9;
+  --surface-1: #0f2345;
+  --surface-2: #13284f;
+  --surface-3: #162e5a;
+  --border-1: #1f3b66;
+  --border-2: #2a4b7a;
+  --muted: #9fb0d3;
+  --muted-2: #7d8fb3;
+  --brand-50: rgba(74, 108, 255, 0.18);
+  --brand-400: rgba(74, 108, 255, 0.55);
+  --brand-500: #4a6cff;
+  --brand-600: #3c5df0;
+  --brand-700: #2f4ce0;
+  --brand-ring: rgba(74, 108, 255, 0.45);
+}
+
+html[data-market="ng"] {
+  --brand-50: #eef9f2;
+  --brand-400: #44b36a;
+  --brand-500: #198754;
+  --brand-600: #157347;
+  --brand-700: #125f3a;
+  --brand-950: #0b2e1b;
+  --brand-ring: rgba(25, 135, 84, 0.28);
+}
+
+html.dark[data-market="ng"] {
+  --brand-50: rgba(25, 135, 84, 0.16);
+  --brand-400: rgba(68, 179, 106, 0.55);
+  --brand-500: #44b36a;
+  --brand-600: #37a15c;
+  --brand-700: #2d8d50;
+  --brand-ring: rgba(68, 179, 106, 0.45);
+}
+
+html[data-market="za"] {
+  --brand-50: #eef8fb;
+  --brand-400: #2e8dac;
+  --brand-500: #0f6c8d;
+  --brand-600: #0c5a75;
+  --brand-700: #0a4b61;
+  --brand-950: #062733;
+  --brand-ring: rgba(15, 108, 141, 0.28);
+}
+
+html.dark[data-market="za"] {
+  --brand-50: rgba(15, 108, 141, 0.18);
+  --brand-400: rgba(46, 141, 172, 0.55);
+  --brand-500: #3b9fc2;
+  --brand-600: #2f8bae;
+  --brand-700: #26779a;
+  --brand-ring: rgba(59, 159, 194, 0.45);
+}
+
+html[data-market="ug"] {
+  --brand-50: #fff6ea;
+  --brand-400: #f2a541;
+  --brand-500: #d97706;
+  --brand-600: #c06100;
+  --brand-700: #9d4d00;
+  --brand-950: #4b2500;
+  --brand-ring: rgba(217, 119, 6, 0.28);
+}
+
+html.dark[data-market="ug"] {
+  --brand-50: rgba(217, 119, 6, 0.16);
+  --brand-400: rgba(242, 165, 65, 0.55);
+  --brand-500: #f2a541;
+  --brand-600: #e29126;
+  --brand-700: #c97a10;
+  --brand-ring: rgba(242, 165, 65, 0.45);
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.imgDark {
+  display: none;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+.dark .imgLight {
+  display: none;
+}
+.dark .imgDark {
+  display: unset;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html,
+  body {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: auto;
+  }
+
+  .overflow-auto,
+  .overflow-x-auto,
+  .overflow-y-auto {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: auto;
+  }
+
+  .backdrop-blur,
+  .backdrop-blur-sm {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+body {
+  top: 0 !important;
+}
